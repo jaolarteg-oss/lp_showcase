@@ -2,6 +2,7 @@ LOGICPOD — PUBLICACIÓN DEL SITIO WEB
 
 Versión del sitio publicada el 30 de noviembre de 2026.
 Incluye HTML, CSS, JavaScript, imágenes, mapa, animaciones y avisos de licencia.
+Actualizado con las correcciones de scroll móvil y centrado del flujo WMS.
 
 CÓMO SUBIRLO
 1. Descomprime el ZIP.

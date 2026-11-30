@@ -1,41 +1,38 @@
 (() => {
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const compact=matchMedia('(max-width: 760px)');
  const narrativeSections=[...document.querySelectorAll('#descubre, #vision')];
- const narrativeActive=new WeakMap();
- // Big Picture's middle-viewport trigger with immediate scroll response.
- function updateNarrativeState(){
-  const middle=innerHeight/2;
-  narrativeSections.forEach(el=>{
-   const r=el.getBoundingClientRect();
-   // A small mobile dead zone prevents direction changes from tiny scroll jitter.
-   const tolerance=innerWidth<=760&&narrativeActive.get(el)?24:0;
-   const active=reduced.matches||(r.top<=middle+tolerance&&r.bottom>=middle-tolerance);
-   narrativeActive.set(el,active);
-   el.classList.toggle('narrative-inactive',!active);
-   el.classList.add('narrative-motion-ready');
-  });
- }
+ const narrativeActive=new WeakMap();let frame=0;
  function update(){
   frame=0;
-  updateNarrativeState();
-  const rects=narrativeSections.map(el=>el.getBoundingClientRect());
-  narrativeSections.forEach((el,index)=>{
-   const r=rects[index];
-   el.classList.toggle('narrative-background-ready',!reduced.matches);
-   if(reduced.matches)return;
-   // Keep each background anchored while preserving the hard section boundary.
-   el.style.setProperty('--background-y',`${-r.top}px`);
-   el.style.setProperty('--background-height',`${innerHeight+80}px`);
+  const viewport=window.visualViewport;
+  const height=viewport?.height||innerHeight;
+  const middle=(viewport?.offsetTop||0)+height/2;
+  // One read pass, then one write pass. Mobile backgrounds stay in document flow.
+  const rects=narrativeSections.map(section=>section.getBoundingClientRect());
+  narrativeSections.forEach((section,index)=>{
+   const rect=rects[index],tolerance=narrativeActive.get(section)?40:0;
+   const active=reduced.matches||(rect.top<=middle+tolerance&&rect.bottom>=middle-tolerance);
+   if(narrativeActive.get(section)!==active){
+    narrativeActive.set(section,active);section.classList.toggle('narrative-inactive',!active);
+   }
+   section.classList.add('narrative-motion-ready');
+   const fixed=!compact.matches&&!reduced.matches;
+   section.classList.toggle('narrative-background-ready',fixed);
+   if(fixed){
+    section.style.setProperty('--background-y',`${-rect.top}px`);
+    section.style.setProperty('--background-height',`${height+80}px`);
+   }else{
+    section.style.removeProperty('--background-y');section.style.removeProperty('--background-height');
+   }
   });
  }
- function scheduleNarrativeUpdate(){
-  if(!frame)frame=requestAnimationFrame(update);
- }
- addEventListener('scroll',scheduleNarrativeUpdate,{passive:true});
- addEventListener('resize',scheduleNarrativeUpdate,{passive:true});
- addEventListener('pageshow',scheduleNarrativeUpdate);
- reduced.addEventListener('change',()=>{updateNarrativeState();scheduleNarrativeUpdate();});
- updateNarrativeState();
+ function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule,{passive:true});
+ addEventListener('pageshow',schedule);
+ window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ reduced.addEventListener('change',schedule);compact.addEventListener('change',schedule);
  update();
  const language=document.querySelector('#site-language');
  const languageControl=language.closest('.language-control');
