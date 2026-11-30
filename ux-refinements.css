@@ -1,0 +1,17 @@
+/* Content-led section heights and native disclosure animation surfaces. */
+#plataforma.integrated-products,.lpp-products,.lp-social,.overview.section,.faq-section.section,.closing{min-height:0}
+.lpp-products,.lp-social,.overview.section,.faq-section.section,.closing{padding-block:clamp(40px,5vw,72px)}
+.faq-answer{display:flow-root}
+.faq-list .faq-answer>p{font-size:16px;line-height:1.75;color:var(--corporate-text);margin:0;padding:0 24px 28px 0;max-width:65ch}
+.faq-list summary>span{transition:transform .22s ease}
+.contact-dialog #contact-context{font-size:16px;line-height:1.65;color:var(--corporate-text);margin:20px 0 24px}
+.contact-channels{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.contact-dialog .contact-note{margin-top:24px;font-size:13px}
+@media(max-width:760px){
+ .lpp-products,.lp-social,.overview.section,.faq-section.section,.closing{padding-block:36px}
+ .faq-list .faq-answer>p{padding-right:0;padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){.faq-list summary>span{transition:none}}
+.platform-menu,.faq-answer{box-sizing:border-box}
+.faq-list details summary[aria-expanded="true"]>span{transform:rotate(45deg)}
+.faq-list details summary[aria-expanded="false"]>span{transform:rotate(0)}

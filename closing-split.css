@@ -1,0 +1,17 @@
+/* Two equal final paths, sharing the existing background, watermark and type scale. */
+#explorar .closing-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;text-align:center;column-gap:0;row-gap:32px}
+.closing-panel{min-width:0;display:flex;flex-direction:column;align-items:center;padding-inline:calc(var(--column-gap)/2)}
+.closing-panel:first-child{padding-left:0}
+.closing-panel+.closing-panel{padding-right:0;border-left:1px solid #03253926}
+#explorar .closing-panel .eyebrow{margin-top:0;margin-bottom:24px;justify-content:center}
+#explorar .closing-panel h2{margin:0}
+#explorar .closing-panel h2 .serif-word{font-family:inherit;font-weight:inherit;font-style:normal}
+#explorar .closing-panel>p:not(.eyebrow){font-size:clamp(14px,1.05vw,18px);line-height:1.8;max-width:42ch;margin:28px auto}
+#explorar .closing-panel .button{margin-top:auto;min-width:min(100%,260px);max-width:100%;gap:24px}
+#explorar .closing-note{grid-column:1/-1;margin-top:0}
+@media(max-width:900px){
+ #explorar .closing-split{grid-template-columns:1fr;row-gap:36px}
+ .closing-panel{padding:0}
+ .closing-panel+.closing-panel{border-left:0;border-top:1px solid #03253926;padding:36px 0 0}
+ #explorar .closing-panel .button{width:min(100%,300px)}
+}

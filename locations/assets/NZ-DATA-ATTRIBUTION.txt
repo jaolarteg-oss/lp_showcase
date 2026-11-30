@@ -1,0 +1,5 @@
+New Zealand administrative regions: geoBoundaries gbOpen NZL ADM1.
+Original source: NZ Stats, 2017. License: CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://www.geoboundaries.org/api/current/gbOpen/NZL/ADM1/
+Simplified, projected, extruded and styled for this visualization. Remote islands omitted.
