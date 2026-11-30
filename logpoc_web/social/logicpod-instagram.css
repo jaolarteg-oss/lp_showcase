@@ -1,0 +1,40 @@
+/* Reuse LogicPod's section typography and page insets around Instagram's own player. */
+.lp-instagram-section{--lp-navy:#032539;--lp-teal:#1c768f;--lp-paper:#f7f7f7;color:var(--lp-navy);background:var(--lp-paper);box-sizing:border-box;overflow:hidden}
+.lp-instagram-section *{box-sizing:border-box}
+.lp-instagram-section .lp-social-heading{display:flex;align-items:flex-end;justify-content:space-between}
+.lp-instagram-section .lp-social-title{margin:0}.lp-instagram-section .lp-social-title span{color:var(--lp-teal)}
+.lp-instagram-section .lp-social-intro>span{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.6;color:#596b75}
+.lp-instagram-section .lp-icon{display:inline-block;flex-shrink:0;opacity:.7}
+.lp-instagram-region{width:min(var(--content-max,1760px),calc(100% - var(--page-gutter,24px)*2));margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px}
+.lp-instagram-shell{position:relative;width:min(100%,540px);overflow:hidden;border:1px solid #dce3e5;border-radius:18px;background:#fff;box-shadow:0 12px 36px #0325390a;box-sizing:content-box;max-width:calc(100% - 2px)}
+.lp-instagram-frame{transform-origin:top left;display:flow-root}
+.lp-instagram-frame .instagram-media{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.lp-instagram-frame blockquote.instagram-media{min-height:480px;display:grid;place-items:center;padding:32px;text-align:center;background:#fff}
+.lp-instagram-frame blockquote a{font:500 15px/1.6 var(--site-font,Arial,sans-serif);color:#1c768f;text-decoration:underline;text-underline-offset:4px}
+.lp-instagram-status{max-width:540px;margin:0;text-align:center;font-size:14px;line-height:1.6;color:#596b75}
+.lp-instagram-status[hidden]{display:none}
+.lp-instagram-original{font-size:14px;line-height:1.6;max-width:100%;text-align:center}
+.lp-instagram-original:focus-visible,.lp-instagram-frame a:focus-visible{outline:3px solid #1c768f;outline-offset:4px}
+@media(max-width:760px){.lp-instagram-section .lp-social-heading{display:block}.lp-instagram-region{gap:16px}}
+
+/* Five staggered posts: all are visible on desktop, with a larger center column. */
+.lp-instagram-gallery{display:grid;grid-template-columns:18.1fr 19.25fr 22.1fr 19.25fr 17.1fr;gap:clamp(10px,1.05vw,20px);align-items:start;width:100%;padding:8px 0 4px}
+.lp-instagram-card{grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lp-instagram-card[data-slot="-2"]{margin-top:110px}.lp-instagram-card[data-slot="-1"]{margin-top:28px}.lp-instagram-card[data-slot="0"]{margin-top:58px}.lp-instagram-card[data-slot="1"]{margin-top:0}.lp-instagram-card[data-slot="2"]{margin-top:88px}
+.lp-instagram-card .lp-instagram-shell{width:calc(100% - 2px);max-width:none}
+.lp-instagram-card .lp-instagram-original{font-size:12px;line-height:1.5;display:block;text-decoration:none;border-bottom:1px solid #1c768f55;padding-bottom:5px}
+.lp-instagram-card .lp-instagram-status{font-size:12px}
+.lp-instagram-gallery:focus-visible{outline:3px solid #1c768f;outline-offset:4px}
+.lp-instagram-hint{display:none;font-size:12px;line-height:1.6;color:#596b75;margin:0}
+@media(max-width:1100px){
+ .lp-instagram-gallery{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:12px 2px 18px;align-items:flex-start}
+ .lp-instagram-card{flex:0 0 72%;scroll-snap-align:center;max-width:440px}
+ .lp-instagram-card[data-slot]{margin-top:0}
+ .lp-instagram-card:nth-child(1){margin-top:42px}.lp-instagram-card:nth-child(2){margin-top:14px}.lp-instagram-card:nth-child(3){margin-top:28px}.lp-instagram-card:nth-child(4){margin-top:0}.lp-instagram-card:nth-child(5){margin-top:36px}
+ .lp-instagram-card .lp-instagram-original{font-size:14px}
+ .lp-instagram-hint{display:block;align-self:flex-start}
+}
+@media(max-width:600px){
+ .lp-instagram-gallery{gap:14px}.lp-instagram-card{flex-basis:90%}
+}
+@media(prefers-reduced-motion:reduce){.lp-instagram-section *{transition:none!important;scroll-behavior:auto!important}}

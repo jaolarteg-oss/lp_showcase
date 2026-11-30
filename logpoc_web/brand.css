@@ -1,0 +1,221 @@
+/* LogicPod — a restrained interpretation of the corporate palette.
+   Navy anchors the composition; petrol and brushed gold are accents. */
+:root {
+  --navy: #032539;
+  --navy-soft: #103b4d;
+  --petrol: #1c768f;
+  --petrol-light: #dce9ec;
+  --gold: #e8bd3d;
+  --gold-light: #eadcae;
+  --gold-soft: #f2ecdd;
+  --mist: #e8eff0;
+  --paper: #f7f7f7;
+  --white: #fff;
+  --ink: var(--navy);
+  --muted: #596b75;
+  --line: #dce3e5;
+  --lime: var(--gold-light);
+  --lime-dark: #806225;
+  --lilac: #e2e9ed;
+}
+
+/* Shared UI and typography. */
+body { background: var(--paper); color: var(--navy); }
+p { color: var(--muted); }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline-color: var(--petrol);
+}
+::selection { background: var(--gold-light); color: var(--navy); }
+.muted { color: #657c88; }
+.soft-light { color: #a8c1ca; }
+.status-dot { background: var(--petrol); box-shadow: 0 0 0 4px #246b7b10; }
+.button { background: var(--navy); color: #fff; }
+.button:hover { background: var(--navy-soft); box-shadow: 0 7px 16px #03253914; }
+.play-icon { border-color: #cdd9de; }
+.text-button:hover .play-icon { background: var(--gold-light); }
+.section-index, .mini-label, .floating-tag small, .core-caption,
+.hero-foot, .hero-foot a, .workspace-indicator, .flow-tabs button small,
+.canvas-label, .canvas-footer, .workspace-footer, .workspace-footer button,
+.platform-notes p, .platform-notes span, .process-steps button,
+.art-coordinate, .overview-label, .footer-bottom, .dialog-note {
+  color: var(--muted);
+}
+.site-header { background: #f7f7f7ed; }
+.site-header.is-scrolled { border-color: #dce3e5b3; box-shadow: 0 5px 25px #03253905; }
+.brand-dot { color: var(--gold); }
+.scroll-progress { background: var(--gold); }
+.hero h1 > span { color: var(--petrol); }
+.word-accent svg { stroke: var(--gold); }
+
+/* The original introductory scene inherits the same material finishes. */
+.landscape-grid {
+  background-image: linear-gradient(#246b7b13 1px, transparent 1px), linear-gradient(90deg, #246b7b13 1px, transparent 1px);
+}
+.landscape-horizon { background: radial-gradient(ellipse, #eadcae68 0%, #e8eff044 45%, transparent 70%); }
+.hero-wires { stroke: #b8ccd2; }
+.orbit-ring { border-color: #b8ccd266; }
+.ring-two { border-color: #c7d6db66; }
+.hero-core {
+  background: var(--navy);
+  border-color: #315265;
+  box-shadow: 1px 2px 0 1px #274c5d, 3px 7px 0 #173d50, 6px 12px 0 #092d40, 10px 20px 35px #03253926;
+}
+.core-top svg { color: var(--gold-light); }
+.hero-core > span { color: #e4ecef; }
+.floating-tag { background: #ffffffed; border-color: var(--line); box-shadow: 0 8px 18px #03253908; }
+.lilac { background: #e2e9ed; color: #4b6574; }
+.mint { background: var(--petrol-light); color: var(--petrol); }
+.peach { background: #f0e5c9; color: #896723; }
+.blue { background: #e0eaf1; color: #466a82; }
+.tiny-dot, .workspace-indicator i { background: var(--petrol); }
+.mini-check { color: var(--petrol); background: var(--mist); }
+.small-bars i { background: #8baeb7; }
+
+/* Connected workspace: teal means active, gold supplies the emphasis. */
+.interactive-workspace { border-color: #d4dfe3; box-shadow: 0 15px 60px #03253908; }
+.workspace-toolbar, .flow-sidebar, .workspace-footer { border-color: #e2e8eb; }
+.workspace-name .brand-mark { color: var(--petrol); }
+.demo-badge { color: var(--petrol); border-color: #cbdde1; background: #f1f6f7; }
+.flow-tabs button:hover { background: #f0f4f5; }
+.flow-tabs button[aria-selected=true] { background: #eaf1f3; border-color: #cddfe4; }
+.tab-icon { color: #607c89; border-color: var(--line); }
+.flow-tabs button[aria-selected=true] .tab-icon { color: var(--petrol); background: #dce9ec; border-color: #bfd5dc; }
+.flow-tabs button[aria-selected=true] .tab-arrow { color: var(--petrol); }
+.flow-canvas { background-color: #f5f8f8; background-image: radial-gradient(#cedde1 1px, transparent 1px); }
+.canvas-infinity { color: #dae7eb77; }
+.flow-wires { stroke: #bfd1d8; }
+.wire-active { stroke: var(--petrol); }
+.wire-point { fill: var(--gold); }
+.flow-node { border-color: #d4e0e4; box-shadow: 0 6px 12px #03253906; }
+.flow-node small { color: var(--muted); }
+.node-check { color: var(--petrol); }
+.flow-core {
+  background: var(--navy);
+  border-color: #365362;
+  box-shadow: 0 0 0 11px #e3ecefcc, 0 0 0 12px #ccdade, 0 13px 23px #03253918;
+}
+.flow-core svg { color: var(--gold-light); }
+.flow-core > span { color: #e3ecef; }
+.flow-core i { border-color: #85a9b4; }
+.flow-canvas[data-active=connect] .node-one,
+.flow-canvas[data-active=connect] .node-three { border-color: #94b8c2; box-shadow: 0 5px 20px #246b7b12; }
+.flow-canvas[data-active=organize] .flow-node { border-color: #bba66b; box-shadow: 0 7px 18px #a3883a12; }
+.flow-canvas[data-active=organize] .wire-active { stroke: #aa8739; }
+.flow-canvas[data-active=organize] .flow-core { background: #194c5c; }
+.flow-canvas[data-active=activate] .flow-node { border-color: #91b4bf; }
+.flow-canvas[data-active=activate] .wire-active { stroke: var(--petrol); }
+.legend-dot { background: var(--gold); }
+.workspace-footer button:hover { color: var(--navy); }
+.workspace-footer button:disabled { color: #71838c; }
+
+/* Layered product story. */
+.process { background: var(--mist); border-color: #dce5e8; }
+.process-steps, .process-steps button { border-color: #cbdade; }
+.process-steps button[aria-pressed=true], .process-steps button:hover { color: var(--navy); }
+.process-steps button[aria-pressed=true] > span { color: var(--petrol); }
+.process-visual { border-color: #cadbdf; background: #f4f7f8; }
+.process-art { background: radial-gradient(ellipse at center, #d3e2e6, transparent 68%); }
+.axis-x, .axis-y { background: #bcd0d7; }
+.stack {
+  border-color: #bdcfd6;
+  box-shadow: 0 4px 0 #b8cbd3, 0 8px 0 #a1bbc6, 12px 21px 18px #0325390d;
+}
+.stack > span { color: #516d79; }
+.stack-back { background: #e0e9ed; }
+.stack-middle { background: #c9dde2; }
+.stack-front {
+  background: var(--navy);
+  border-color: #375767;
+  box-shadow: 0 4px 0 #2b5264, 0 8px 0 #153f52, 12px 21px 18px #03253920;
+}
+.stack-front > span { color: #bacfd7; }
+.stack-front svg { color: var(--gold-light); }
+.process-visual[data-step="2"] .stack-middle { background: var(--gold-light); }
+.art-orbit { border-color: #8aaeb9; background: #f4f8f9; }
+.orbit-b { background: var(--gold-light); border-color: #baa266; }
+.process-caption { border-color: #d6e1e5; }
+.process-visual .mini-label { color: var(--muted); }
+.caption-arrow { color: var(--petrol); }
+
+/* Navy chapter, with gold control surfaces and petrol linework. */
+.possibilities { background: var(--navy); color: #f4f7f8; }
+.possibilities .eyebrow { color: #d7e4e8; }
+.possibilities .section-index { color: #a3bac4; border-color: #355666; }
+.possibilities .mini-label, .possibilities .intro-copy, .feature p, .dark-bottom p { color: #aec4ce; }
+.feature { background: #0c3044; border-color: #294b5d; }
+.feature:hover { border-color: #648391; }
+.feature-symbol .icon { color: #85a5b4; }
+.network-node { background: #163e50; border-color: #426374; color: #bed1d9; }
+.network-main { background: var(--gold-light); color: var(--navy); border-color: #c0a667; box-shadow: 0 0 0 8px #c5a04b08; }
+.network-d { background: #235466; border-color: #557e8e; color: #d9e7ec; }
+.network-line { border-color: #4b6d7d; }
+.network-line:after, .network-line.right-line { background: #4b6d7d; }
+.feature-bars > div { background: #163e50; border-color: #3a5d6e; }
+.feature-bars > div:nth-child(2) { background: #245365; border-color: #648795; }
+.feature-bars span { border-color: #bba363; background: #8c773f; }
+.feature-bars i { background: #8ba8b5; }
+.feature-bars i:last-child { background: #527787; }
+.feature-orbit i { border-color: #2d5366; }
+.feature-orbit i:nth-child(2) { border-color: #456d7e; }
+.feature-orbit i:nth-child(3) { border-color: #638695; }
+.feature-orbit i:first-child:after { background: var(--gold); }
+.feature-orbit > span { background: var(--gold-light); color: var(--navy); box-shadow: 0 0 20px #c5a04b18; }
+.dark-bottom { border-color: #2c4e60; }
+.dark-bottom .status-dot { background: var(--gold); box-shadow: 0 0 0 4px #c5a04b0e; }
+.dark-bottom a { color: var(--gold-light); }
+.dark-bottom a:hover { color: #fff; }
+.possibilities a:focus-visible { outline-color: var(--gold-light); }
+
+/* Overview: the four brand materials, gathered around the navy core. */
+.overview-outline { border-color: #d2dfe4; }
+.outline-two { border-color: #c1d2da; }
+.overview-block {
+  background: #dce8eb;
+  border-color: #c4d7de;
+  color: var(--petrol);
+  box-shadow: 1px 4px 0 #bccfd7, 3px 7px 0 #9bb7c3, 7px 14px 17px #0325390c;
+}
+.block-one { background: #e0e8ed; border-color: #c9d6de; color: #4e6b7d; box-shadow: 1px 4px 0 #bdcdd7, 3px 7px 0 #a2bac8, 7px 14px 17px #0325390c; }
+.block-two { color: var(--petrol); }
+.block-three { background: #f0e5c8; border-color: #e2d2a3; color: #8a6a29; box-shadow: 1px 4px 0 #d8c48c, 3px 7px 0 #c4aa62, 7px 14px 17px #0325390c; }
+.block-four { background: #e6edef; border-color: #cddce2; color: #537487; box-shadow: 1px 4px 0 #c0d2db, 3px 7px 0 #a5bdc9, 7px 14px 17px #0325390c; }
+.overview-center { background: var(--navy); border-color: #365669; color: var(--gold-light); box-shadow: 1px 5px 0 #2a5266, 3px 9px 0 #123b50, 6px 16px 20px #0325391b; }
+.faq-list summary > span { color: var(--petrol); }
+.faq-list summary:hover { color: var(--petrol); }
+
+/* The oversized closing wordmark stays part of the composition. */
+.closing { background: #eee8d8; }
+.closing h2 { color: var(--navy); }
+.closing h2 .serif-word { color: #546c76; }
+.closing .eyebrow, .closing p:not(.eyebrow), .closing-note { color: #56666d; }
+.closing .status-dot { background: #9f813c; box-shadow: 0 0 0 4px #9f813c10; }
+.closing-pattern { background-image: linear-gradient(#7c6b4212 1px, transparent 1px), linear-gradient(90deg, #7c6b4212 1px, transparent 1px); }
+.closing-watermark { color: #03253913; }
+.back-top { border-color: #ccd9df; color: var(--muted); }
+.back-top:hover { background: var(--mist); }
+
+/* Guide and narrow-screen variants. */
+dialog { border-color: #cad8de; box-shadow: 0 30px 100px #03253933; }
+dialog::backdrop { background: #03253999; }
+.dialog-close { background: #e2ebee; color: var(--petrol); }
+.dialog-logo { background: var(--gold-light); color: var(--navy); }
+.tour-list li > span { color: var(--petrol); }
+@media (max-width: 850px) {
+  .flow-core { box-shadow: 0 0 0 7px #e3ecef, 0 0 0 8px #ccdade, 0 8px 17px #03253918; }
+}
+@media (max-width: 640px) {
+  .site-header nav { box-shadow: 0 18px 22px #0325390a; }
+  .flow-sidebar { border-bottom-color: #e2e8eb; }
+  .hero-core { box-shadow: 1px 2px 0 1px #274c5d, 3px 5px 0 #173d50, 5px 9px 0 #092d40, 8px 15px 25px #03253926; }
+}
+
+/* Corporate colours and product-led SaaS type. */
+body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+h1, h2, h3 { font-family: inherit; }
+.serif-word { font-family: inherit; font-style: normal; font-weight: 500; letter-spacing: -.05em; }
+.closing h2 .serif-word { color: var(--petrol); letter-spacing: -.055em; }
+.word-accent svg { stroke: var(--gold); }
+.brand-dot { color: var(--petrol); }
+.closing { background: #f2eddb; }
+.closing .status-dot { background: var(--petrol); }
+.closing-watermark { color: #03253914; }

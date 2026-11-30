@@ -1,0 +1,19 @@
+/* Integration only: keep the supplied components independent of legacy styles. */
+#plataforma.integrated-products,#proceso.integrated-social{scroll-margin-top:72px}
+.lpp-products p,.lp-social p{color:inherit}
+.lp-viewer[open]{animation:none;box-shadow:none}
+
+/* Keep the entire product composition centered below the fixed navigation. */
+#plataforma.integrated-products{padding:24px 0;min-height:calc(100svh - var(--products-header-height,72px));display:flex;flex-direction:column;align-items:center;justify-content:center;scroll-margin-top:var(--products-header-height,72px)}
+.products-fit{position:relative;width:100%;flex:none}
+#productos{width:100%;display:flow-root;transform-origin:top center}
+.lpp-products .lpp-heading h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.033em;line-height:1.14}
+.lpp-products .lpp-section-footer{justify-content:flex-end}
+
+#posibilidades.integrated-locations{scroll-margin-top:72px;background:#032539}
+
+/* The wordmark belongs to the full-width section, outside the scaled cards. */
+#plataforma.integrated-products{position:relative;isolation:isolate;overflow:clip;background:var(--paper)}
+.integrated-products .lpp-products{background:transparent}
+.integrated-products>.products-background-wordmark{position:absolute;left:50%;bottom:-.18em;width:94%;font-family:Arial,Helvetica,sans-serif;font-size:clamp(72px,24vw,480px);font-weight:500;letter-spacing:-.085em;line-height:.85;text-align:center;color:#032539;opacity:.065;transform:translateX(-50%) rotate(-12deg);transform-origin:center;z-index:-1;white-space:nowrap;pointer-events:none;user-select:none}
+@media(max-width:600px){.integrated-products>.products-background-wordmark{transform:translateX(-50%) rotate(-16deg)}}
