@@ -1,0 +1,11 @@
+<!-- Copiar la carpeta como products/ y ajustar las rutas si es necesario. -->
+<link rel="stylesheet" href="products/logicpod-products.css">
+<div id="productos"></div>
+<script src="products/products-config.js"></script>
+<script src="products/logicpod-products.js"></script>
+<script>
+  const removeProducts = LogicPodProducts.mount(document.getElementById('productos'), {
+    products: window.LOGICPOD_PRODUCTS,
+    assetBase: './products/assets/'
+  });
+</script>
