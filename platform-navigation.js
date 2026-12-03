@@ -3,7 +3,7 @@
  'use strict';
  const navigation=document.querySelector('.platform-navigation'),trigger=navigation.querySelector('.platform-trigger'),panel=document.getElementById('platform-menu'),list=panel.querySelector('.platform-menu-products');
  (window.LOGICPOD_PRODUCTS||[]).forEach(product=>{
-  const link=document.createElement('a');link.href='#plataforma-'+product.id;
+  const link=document.createElement('a');link.href=(document.getElementById('productos')?'':'index.html')+'#plataforma-'+product.id;
   const name=document.createElement('strong');name.textContent=product.fullName||product.name;link.append(name);
   if(product.menuDescription){const detail=document.createElement('span');detail.className='platform-menu-description';detail.textContent=product.menuDescription;link.append(detail);}
   list.append(link);

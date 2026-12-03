@@ -1,9 +1,6 @@
-/* Mount the supplied sections; preserve existing navigation and intro target. */
 (() => {
- window.LogicPodProducts.mount(document.getElementById('productos'), {
-  products: window.LOGICPOD_PRODUCTS,
-  assetBase: 'products/assets/'
- });
- window.LogicPodInstagram.mount(document.getElementById('logicpod-reels'));
- window.LogicPodLocations.mount(document.getElementById('logicpod-locations'));
+ const products=document.getElementById('productos');
+ if(products)window.LogicPodProducts.mount(products,{products:window.LOGICPOD_PRODUCTS,assetBase:'products/assets/'});
+ const social=document.getElementById('logicpod-reels');if(social)window.LogicPodInstagram.mount(social);
+ const locations=document.getElementById('logicpod-locations');if(locations)window.LogicPodLocations.mount(locations);
 })();

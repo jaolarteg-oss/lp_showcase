@@ -1,0 +1,11 @@
+<!-- Insertar estos elementos en la página de LogicPod. Ajustar las rutas a su carpeta real. -->
+<link rel="stylesheet" href="social/logicpod-social.css">
+<section id="logicpod-reels"></section>
+<script src="social/reels-config.js"></script>
+<script src="social/logicpod-social.js"></script>
+<script>
+  LogicPodSocial.mount(document.getElementById('logicpod-reels'), {
+    reels: window.LOGICPOD_REELS,
+    assetBase: './social/assets/'
+  });
+</script>

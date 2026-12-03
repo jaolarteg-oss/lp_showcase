@@ -51,14 +51,5 @@
  languageControl.addEventListener('keydown',event=>{if(event.key==='Escape'&&!languageOptions.hidden){event.preventDefault();event.stopPropagation();closeLanguages(true);}});
  languageControl.addEventListener('focusout',event=>{if(!languageControl.contains(event.relatedTarget))closeLanguages();});
  const mobileMenuToggle=document.querySelector('[data-menu-toggle]');new MutationObserver(()=>{if(mobileMenuToggle.getAttribute('aria-expanded')==='false')closeLanguages();}).observe(mobileMenuToggle,{attributes:true,attributeFilter:['aria-expanded']});
- const dialog=document.querySelector('#contact-dialog');let opener=null;
- document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',e=>{
-  e.preventDefault();opener=button;
-  const diagnosis=button.dataset.requestType==='diagnosis';
-  const product=button.dataset.product||'';
-  dialog.dataset.requestType=button.dataset.requestType||'contact';
-  dialog.querySelector('#contact-title').textContent=product?'Consultar '+product:diagnosis?'Consultar diagnóstico':'Contactar con LogicPod';
-  dialog.querySelector('#contact-context').textContent=product?'Indica el producto y los requisitos de tu operación al contactar al equipo.':diagnosis?'Comparte tus procesos, sistemas actuales y las integraciones que necesitas evaluar.':'Canales oficiales para consultas sobre productos y servicios.';
-  dialog.showModal();
- }));dialog.querySelector('[data-close-contact]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>opener?.focus());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
+
 })();
